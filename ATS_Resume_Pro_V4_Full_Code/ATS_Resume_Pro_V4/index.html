@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="ATS Resume Pro - Resume tools, job tracking and recruitment analytics.">
+  <title>ATS Resume Pro | Career & Recruitment Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- AUTHENTICATION -->
+  <main id="authSection" class="auth-wrapper">
+    <section class="auth-card">
+      <div class="brand">
+        <span class="brand-icon">A</span>
+        <div>
+          <h1>ATS Resume Pro</h1>
+          <p>Career growth meets recruitment intelligence.</p>
+        </div>
+      </div>
+
+      <form id="registerForm" class="auth-form">
+        <h2>Create account</h2>
+        <label for="registerName">Full name</label>
+        <input id="registerName" required autocomplete="name" placeholder="Your name">
+
+        <label for="registerEmail">Email</label>
+        <input id="registerEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+
+        <label for="registerPassword">Password</label>
+        <input id="registerPassword" type="password" minlength="6" required autocomplete="new-password">
+
+        <button class="primary-btn" type="submit">Create account</button>
+        <p class="auth-switch">Already registered? <a href="#" data-show="loginForm">Log in</a></p>
+      </form>
+
+      <form id="loginForm" class="auth-form hidden">
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to your workspace.</p>
+
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" required autocomplete="email">
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password">
+
+        <button class="primary-btn" type="submit">Log in</button>
+        <p class="auth-switch"><a href="#" data-show="forgotForm">Forgot password?</a></p>
+        <p class="auth-switch">New user? <a href="#" data-show="registerForm">Create account</a></p>
+      </form>
+
+      <form id="forgotForm" class="auth-form hidden">
+        <h2>Reset password</h2>
+        <label for="forgotEmail">Email address</label>
+        <input id="forgotEmail" type="email" required>
+        <button class="primary-btn" type="submit">Send reset link</button>
+        <p class="auth-switch"><a href="#" data-show="loginForm">Back to login</a></p>
+      </form>
+
+      <form id="resetForm" class="auth-form hidden">
+        <h2>Choose a new password</h2>
+        <label for="newPassword">New password</label>
+        <input id="newPassword" type="password" minlength="6" required>
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" type="password" minlength="6" required>
+        <button class="primary-btn" type="submit">Update password</button>
+      </form>
+
+      <p id="authStatus" class="status-message" aria-live="polite"></p>
+      <p class="developer-credit">Developed by <strong>Rajkumar</strong></p>
+    </section>
+  </main>
+
+  <!-- MAIN APP -->
+  <div id="appSection" class="app hidden">
+
+    <!-- DESKTOP / VERTICAL NAVIGATION -->
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="#" data-go="dashboardPage">
+        <span class="brand-icon">A</span>
+        <span>ATS Resume Pro</span>
+      </a>
+
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="side-nav">
+        <button class="nav-link active" data-page="dashboardPage">⌂ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="applicationsPage">▤ <span>Job Applications</span></button>
+        <button class="nav-link" data-page="candidatesPage">♙ <span>Recruiter Candidates</span></button>
+        <button class="nav-link" data-page="analyticsPage">▥ <span>Analytics</span></button>
+        <button class="nav-link" data-page="analyzerPage">⌕ <span>Resume Analyzer</span></button>
+        <button class="nav-link" data-page="builderPage">✎ <span>Resume Builder</span></button>
+        <button class="nav-link" data-page="matcherPage">⇄ <span>Job Matcher</span></button>
+        <button class="nav-link" data-page="settingsPage">⚙ <span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p class="developer-credit">Developed by <strong>Rajkumar</strong></p>
+        <button id="logoutBtn" class="logout-btn">↪ Log out</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+
+      <!-- HORIZONTAL NAVIGATION -->
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-icon">A</span>
+          <strong>ATS Resume Pro</strong>
+        </div>
+
+        <nav class="top-nav">
+          <button data-page="dashboardPage">Dashboard</button>
+          <button data-page="applicationsPage">Applications</button>
+          <button data-page="candidatesPage">Recruiters</button>
+          <button data-page="analyticsPage">Analytics</button>
+        </nav>
+
+        <div class="top-user">
+          <span id="topUserName">User</span>
+          <span id="userAvatar" class="user-avatar">U</span>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboardPage" class="page">
+
+          <section class="video-hero">
+            <video class="hero-video" autoplay muted loop playsinline poster="recruitment-poster.jpg">
+              <source src="recruitment-banner.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <p class="eyebrow">YOUR CAREER COMMAND CENTER</p>
+              <h1>Build your future.<br>Find the right opportunity.</h1>
+              <p>Manage applications, improve resumes and organize recruitment activity.</p>
+              <div class="hero-actions">
+                <button class="primary-btn" data-go="applicationsPage">Track a job</button>
+                <button class="glass-btn" data-go="analyzerPage">Analyze resume</button>
+              </div>
+              <small class="hero-credit">Developed by Rajkumar</small>
+            </div>
+          </section>
+
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h2>Your workspace at a glance</h2>
+            </div>
+            <span id="lastUpdated" class="muted small-text">Live account data</span>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span class="metric-icon">▤</span>
+              <p>Jobs applied</p>
+              <strong id="metricApplied">0</strong>
+              <small>Total applications recorded</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon">▣</span>
+              <p>Interviews</p>
+              <strong id="metricInterviews">0</strong>
+              <small>Application interviews</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon">★</span>
+              <p>Offers</p>
+              <strong id="metricOffers">0</strong>
+              <small>Offers received</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon">♙</span>
+              <p>Candidates</p>
+              <strong id="metricCandidates">0</strong>
+              <small>Recruiter records</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Application activity</h3>
+                  <p class="muted">Your recent application trend</p>
+                </div>
+                <button class="text-btn" data-go="analyticsPage">View analytics</button>
+              </div>
+              <div class="chart-wrap"><canvas id="activityChart"></canvas></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Application status</h3>
+                  <p class="muted">Current application breakdown</p>
+                </div>
+              </div>
+              <div class="chart-wrap doughnut-wrap"><canvas id="statusChart"></canvas></div>
+              <div id="statusLegend" class="chart-legend"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <h3>Recent applications</h3>
+                <button class="text-btn" data-go="applicationsPage">See all</button>
+              </div>
+              <div id="recentApplications" class="table-wrap"></div>
+            </article>
+
+            <article class="panel">
+              <h3>Resume improvement tips</h3>
+              <p class="muted">Practical steps to strengthen your resume.</p>
+              <ul id="dashboardTips" class="tips-list">
+                <li>Use measurable achievements in experience descriptions.</li>
+                <li>Tailor relevant skills to each job description.</li>
+                <li>Keep formatting consistent and readable.</li>
+              </ul>
+              <button class="secondary-btn" data-go="analyzerPage">Review my resume</button>
+            </article>
+          </div>
+
+        </section>
+
+        <!-- APPLICATION TRACKER -->
+        <section id="applicationsPage" class="page hidden">
+          <div class="page-heading">
+            <p class="eyebrow">JOB SEEKER WORKSPACE</p>
+            <h1>Job application tracker</h1>
+            <p class="muted">Record applications and follow each opportunity.</p>
+          </div>
+
+          <form id="applicationForm" class="panel form-grid">
+            <h3 class="full-width">Add a job application</h3>
+
+            <div>
+              <label for="jobCompany">Company</label>
+              <input id="jobCompany" required placeholder="Company name">
+            </div>
+            <div>
+              <label for="jobRole">Job title</label>
+              <input id="jobRole" required placeholder="Software Developer">
+            </div>
+            <div>
+              <label for="jobDate">Application date</label>
+              <input id="jobDate" type="date" required>
+            </div>
+            <div>
+              <label for="jobStatus">Status</label>
+              <select id="jobStatus">
+                <option>Applied</option>
+                <option>Interview</option>
+                <option>Offer</option>
+                <option>Rejected</option>
+                <option>Withdrawn</option>
+              </select>
+            </div>
+            <div class="full-width">
+              <label for="jobNotes">Notes</label>
+              <textarea id="jobNotes" rows="2" placeholder="Contact details, next steps, reminders..."></textarea>
+            </div>
+            <div class="full-width">
+              <button class="primary-btn" type="submit">Save application</button>
+            </div>
+          </form>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>My applications</h3>
+              <button id="refreshApplications" class="secondary-btn">Refresh</button>
+            </div>
+            <div id="applicationsTable" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- RECRUITER CANDIDATES -->
+        <section id="candidatesPage" class="page hidden">
+          <div class="page-heading">
+            <p class="eyebrow">RECRUITER WORKSPACE</p>
+            <h1>Candidate management</h1>
+            <p class="muted">Organize candidate records and recruitment stages.</p>
+          </div>
+
+          <form id="candidateForm" class="panel form-grid">
+            <h3 class="full-width">Add a candidate</h3>
+            <div>
+              <label for="candidateName">Candidate name</label>
+              <input id="candidateName" required placeholder="Full name">
+            </div>
+            <div>
+              <label for="candidateEmail">Email</label>
+              <input id="candidateEmail" type="email" placeholder="candidate@example.com">
+            </div>
+            <div>
+              <label for="candidateRole">Position</label>
+              <input id="candidateRole" required placeholder="Frontend Developer">
+            </div>
+            <div>
+              <label for="candidateStatus">Recruitment status</label>
+              <select id="candidateStatus">
+                <option>New</option>
+                <option>Shortlisted</option>
+                <option>Interview</option>
+                <option>Hired</option>
+                <option>Rejected</option>
+              </select>
+            </div>
+            <div class="full-width">
+              <label for="candidateNotes">Notes</label>
+              <textarea id="candidateNotes" rows="2" placeholder="Interview feedback or next steps"></textarea>
+            </div>
+            <div class="full-width">
+              <button class="primary-btn" type="submit">Add candidate</button>
+            </div>
+          </form>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Candidate records</h3>
+              <button id="refreshCandidates" class="secondary-btn">Refresh</button>
+            </div>
+            <div id="candidatesTable" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analyticsPage" class="page hidden">
+          <div class="page-heading">
+            <p class="eyebrow">PERFORMANCE INSIGHTS</p>
+            <h1>Career & recruitment analytics</h1>
+            <p class="muted">Charts are calculated from your saved Supabase records.</p>
+          </div>
+
+          <div class="metrics-grid analytics-metrics">
+            <article class="metric-card">
+              <p>Applications</p><strong id="analyticsApplied">0</strong>
+            </article>
+            <article class="metric-card">
+              <p>Interview rate</p><strong id="interviewRate">0%</strong>
+            </article>
+            <article class="metric-card">
+              <p>Offer rate</p><strong id="offerRate">0%</strong>
+            </article>
+            <article class="metric-card">
+              <p>Active candidates</p><strong id="activeCandidates">0</strong>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <h3>Applications by month</h3>
+              <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+            </article>
+            <article class="panel">
+              <h3>Recruitment pipeline</h3>
+              <div class="chart-wrap"><canvas id="candidateChart"></canvas></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <h3>Improvement recommendations</h3>
+            <div id="analyticsRecommendations" class="recommendations">
+              <p>Record your job applications and candidate activity to generate recommendations.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- RESUME ANALYZER -->
+        <section id="analyzerPage" class="page hidden">
+          <div class="page-heading">
+            <p class="eyebrow">RESUME TOOLS</p>
+            <h1>Resume Analyzer</h1>
+            <p class="muted">Review content quality and common resume sections.</p>
+          </div>
+          <article class="panel">
+            <label for="analyzerText">Paste your resume text</label>
+            <textarea id="analyzerText" rows="12" placeholder="Paste resume text here..."></textarea>
+            <button id="analyzeBtn" class="primary-btn">Analyze resume</button>
+            <div id="analysisResult" class="result-area hidden"></div>
+          </article>
+        </section>
+
+        <!-- RESUME BUILDER -->
+        <section id="builderPage" class="page hidden">
+          <div class="page-heading">
+            <p class="eyebrow">RESUME TOOLS</p>
+            <h1>Resume Builder</h1>
+            <p class="muted">Create a simple professional resume.</p>
+          </div>
+
+          <div class="builder-grid">
+            <form id="resumeForm" class="panel">
+              <label for="resumeName">Full name</label>
+              <input id="resumeName" placeholder="Your name">
+              <label for="resumeRole">Professional title</label>
+              <input id="resumeRole" placeholder="Software Developer">
+              <label for="resumeEmail">Email</label>
+              <input id="resumeEmail" type="email" placeholder="you@example.com">
+              <label for="resumePhone">Phone and location</label>
+              <input id="resumePhone" placeholder="Phone | City">
+              <label for="resumeSummary">Professional summary</label>
+              <textarea id="resumeSummary" rows="4"></textarea>
+              <label for="resumeSkills">Skills</label>
+              <textarea id="resumeSkills" rows="3"></textarea>
+              <label for="resumeExperience">Experience / projects</label>
+              <textarea id="resumeExperience" rows="5"></textarea>
+              <label for="resumeEducation">Education</label>
+              <textarea id="resumeEducation" rows="3"></textarea>
+              <div class="button-row">
+                <button id="saveResumeBtn" class="secondary-btn" type="button">Save draft</button>
+                <button id="downloadResumeBtn" class="primary-btn" type="button">Print / Save PDF</button>
+              </div>
+            </form>
+
+            <article class="panel">
+              <h3>Resume preview</h3>
+              <div id="resumePreview" class="resume-paper">
+                <h1 id="previewName">Your Name</h1>
+                <h3 id="previewRole">Professional Title</h3>
+                <p id="previewContact">Email | Phone</p>
+                <hr>
+                <h3>Summary</h3><p id="previewSummary">Your summary.</p>
+                <h3>Skills</h3><p id="previewSkills">Your skills.</p>
+                <h3>Experience / Projects</h3><p id="previewExperience">Your experience.</p>
+                <h3>Education</h3><p id="previewEducation">Your education.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- JOB MATCHER -->
+        <section id="matcherPage" class="page hidden">
+          <div class="page-heading">
+            <p class="eyebrow">RESUME TOOLS</p>
+            <h1>Job description matcher</h1>
+          </div>
+          <article class="panel">
+            <label for="matchResume">Resume text</label>
+            <textarea id="matchResume" rows="7"></textarea>
+            <label for="jobDescription">Job description</label>
+            <textarea id="jobDescription" rows="7"></textarea>
+            <button id="matchBtn" class="primary-btn">Compare keywords</button>
+            <div id="matchResult" class="result-area hidden"></div>
+          </article>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settingsPage" class="page hidden">
+          <div class="page-heading">
+            <p class="eyebrow">ACCOUNT</p>
+            <h1>Settings & privacy</h1>
+          </div>
+          <article class="panel">
+            <h3>Account</h3>
+            <p id="settingsEmail" class="muted">Signed-in account</p>
+            <p class="muted">Your application and candidate records are protected by Supabase Row Level Security.</p>
+          </article>
+          <article class="panel">
+            <h3>Privacy and account deletion</h3>
+            <p class="muted">Provide a privacy policy URL and a working account deletion process before publishing your Android app.</p>
+            <p class="muted">This prototype does not yet implement server-side account deletion.</p>
+            <a href="privacy.html" class="text-link">Privacy policy (add your published policy page)</a>
+          </article>
+          <article class="panel">
+            <h3>About</h3>
+            <p>ATS Resume Pro</p>
+            <p class="developer-credit">Developed by <strong>Rajkumar</strong></p>
+          </article>
+        </section>
+
+        <footer class="app-footer">
+          ATS Resume Pro · Developed by Rajkumar
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Libraries must load before script.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
